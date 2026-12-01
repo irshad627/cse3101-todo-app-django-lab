@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Todo{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'tasks:list' %}">Task List</a> |
+    <a href="{% url 'tasks:create' %}">Add Task</a>
+  </nav>
+  <hr>
+
+  {% if messages %}
+    <ul>
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
