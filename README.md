@@ -1,20 +1,26 @@
-# Todo App (Django + PostgreSQL)
+# Todo App (Django)
+## Setup
 
-See the setup steps in the chat reply. Quick version:
+1. Create a database named `todo_db` in PostgreSQL (in pgAdmin4).
 
-    python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
-    pip install -r requirements.txt
-    # create DB + user in psql (see below), then:
-    python manage.py migrate
-    python manage.py runserver
+2. In `todo_project/settings.py`, set the `PASSWORD` in the `DATABASES` block to your PostgreSQL password. The project connects as the `postgres` user to `todo_db` on `localhost:5432`.
 
-Open http://127.0.0.1:8000/tasks/
+3. Create and activate a virtual environment:
 
-PostgreSQL setup (psql as the postgres superuser):
+       python -m venv venv
+       venv\Scripts\activate
 
-    CREATE DATABASE todo_db;
-    CREATE USER todo_user WITH PASSWORD 'todo_password';
-    GRANT ALL PRIVILEGES ON DATABASE todo_db TO todo_user;
-    \c todo_db
-    GRANT ALL ON SCHEMA public TO todo_user;
-    ALTER DATABASE todo_db OWNER TO todo_user;
+4. Install dependencies:
+
+       pip install -r requirements.txt
+
+5. Run the migrations:
+
+       python manage.py migrate
+
+6. Start the server:
+
+       python manage.py runserver
+
+7. Open http://127.0.0.1:8000/tasks/
+
