@@ -46,8 +46,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "todo_project.wsgi.application"
 
-# --- PostgreSQL ---------------------------------------------------------
-# Change these to match the database/user you create in psql.
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
