@@ -2,7 +2,6 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# For a lab project only. Do not use this key in production.
 SECRET_KEY = "django-insecure-lab-worksheet-change-me"
 DEBUG = True
 ALLOWED_HOSTS = []
